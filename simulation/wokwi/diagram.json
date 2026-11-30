@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Smart Pet Feeder",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 80, "left": 0, "attrs": {} },
+    { "type": "wokwi-breadboard-half", "id": "bb", "top": 100, "left": 155, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "sensor", "top": -37, "left": 248, "attrs": { "distance": "12" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 171, "left": 542, "attrs": { "horn": "single" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 194.2, "left": 257.25, "rotate": 90, "attrs": { "value": "1000" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 194.2, "left": 314.85, "rotate": 90, "attrs": { "value": "1800" } },
+    { "type": "wokwi-text", "id": "boardLabel", "top": 301, "left": 0, "attrs": { "text": "ESP32 DevKitC V4" } },
+    { "type": "wokwi-text", "id": "sensorLabel", "top": -62, "left": 248, "attrs": { "text": "HC-SR04 · nhấn để đổi khoảng cách" } },
+    { "type": "wokwi-text", "id": "servoLabel", "top": 280, "left": 562, "attrs": { "text": "SG90 · cửa gạt" } },
+    { "type": "wokwi-text", "id": "dividerLabel", "top": 302, "left": 196, "attrs": { "text": "ECHO → 1 kΩ → GPIO18 → 1,8 kΩ → GND" } },
+    { "type": "wokwi-text", "id": "railLabel", "top": 347, "left": 196, "attrs": { "text": "Thanh + trên: cảm biến   ·   Thanh + dưới: servo" } }
+  ],
+  "connections": [
+    [ "r1:1", "bb:12t.c", "", [ "$bb" ] ],
+    [ "r1:2", "bb:12b.g", "", [ "$bb" ] ],
+    [ "r2:1", "bb:18t.c", "", [ "$bb" ] ],
+    [ "r2:2", "bb:18b.g", "", [ "$bb" ] ],
+    [ "esp:5V", "bb:tp.1", "red", [ "h-14", "v48", "h126", "v-205" ] ],
+    [ "esp:GND.1", "bb:tn.2", "black", [ "h-24", "v71", "h144", "v-204" ] ],
+    [ "bb:tn.25", "bb:bn.25", "black", [ "v-0.1", "h33", "v172.8" ] ],
+    [ "bb:tp.24", "bb:bp.24", "red", [ "v0.3", "h34", "v172.8" ] ],
+    [ "sensor:VCC", "bb:tp.8", "red", [ "v0" ] ],
+    [ "sensor:GND", "bb:tn.17", "black", [ "v33" ] ],
+    [ "esp:5", "sensor:TRIG", "green", [ "h29", "v-100" ] ],
+    [ "sensor:ECHO", "bb:12t.a", "blue", [ "v57" ] ],
+    [ "esp:18", "bb:12b.i", "blue", [ "h46", "v53" ] ],
+    [ "bb:12b.j", "bb:18b.j", "blue", [ "v5" ] ],
+    [ "bb:18t.a", "bb:tn.15", "black", [ "v0" ] ],
+    [ "esp:13", "servo:PWM", "orange", [ "h-37", "v103", "h547", "v-61" ] ],
+    [ "servo:V+", "bb:bp.21", "red", [ "h-17", "v52" ] ],
+    [ "servo:GND", "bb:bn.22", "black", [ "h-28", "v66" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}

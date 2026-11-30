@@ -55,6 +55,8 @@ Bố cục trang Dashboard theo wireframe mục 2.2 của proposal. Cột trái 
 
 ## Hành vi cần biết khi vấn đáp
 
+Trong editor, lần theo từng tab từ **node nhận → Function → node gửi hoặc hiển thị**. Node truyền dữ liệu qua `msg.payload`. Ví dụ tab **Cho ăn** nhận số giây từ thanh trượt, tạo lệnh JSON khi người dùng bấm nút, rồi gửi qua MQTT Out. Ở chiều về, MQTT In nhận `opening` hoặc `done` và cập nhật Dashboard. Kho lịch sử chỉ ghi `done`.
+
 **ID 2**
 
 | Trạng thái | Nghĩa |
